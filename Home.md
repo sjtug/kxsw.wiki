@@ -12,7 +12,6 @@ English is more safely for such kind of information, so Chinese written before i
 **Notice: Access Google by modifying hosts is time consuming and inefficient in nowadays.**  
 Access Google via **IPV6(hosts)** with **https** do not work now for middle attacks.
 
-1. [www.googlestable.com](http://www.googlestable.com)  A reverse Proxy for Google Search Enging, Captcha present if too much triffic generated.  
 2. [通天塔](http://tmd123.com/)  
 3. [Access Google by IP directly](https://github.com/justjavac/Google-IPs) For Mainland Chinese, the IP of Hong Kong, Japan, Singapore, Taiwan would be better.  
 4. [greatfire/wiki](https://github.com/greatfire/wiki) Some other inverse proxy for Google  
