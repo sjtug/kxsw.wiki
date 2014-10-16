@@ -20,7 +20,10 @@
 |                 cow中的代理填入socks5代理端口              |
 +----------------------------------------------------------+
 ```
+shadowsocks有很多种实现方式，其中最节省资源的非shadowsocks-libev莫属，其实shadowsocks-go也不错。
  ↑↓
 
 ## VPN-Gohop  
+
+## VPN+路由表定制
 
