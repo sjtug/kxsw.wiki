@@ -1,6 +1,8 @@
 Get Through the Firewall in Scientific Method
 ====
-English is more safely for such kind of information, so Chinese written before is deprecated. Any supplements would be welcome. :)
+English is more safely for such kind of information, so Chinese written before is deprecated. Any supplements would be welcome. :)  
+
+如果只是简单的使用可参考[科学上网的最佳实践](https://github.com/sjtug/kxsw/wiki/Best-Practice)  
 
 ## Free of Firewall  
 
