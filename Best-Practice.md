@@ -14,7 +14,7 @@
 
 ## 代理方案  
 
-代理一般分为两种，工作在会话层的socks和工作在应用层的http/https. socks支持的协议较多，试用范围较广。http/https则只支持http协议，FTP不在支持范围，虽然支持的协议不多，但是其灵活性较高，因此在这里重点推荐。方案为shadowsocks(后端)+cow(前端)，网络拓扑示意图如下：  
+代理一般分为两种，工作在会话层的socks和工作在应用层的http/https. socks支持的协议较多，适用范围较广。http/https则只支持http协议，FTP不在支持范围，虽然支持的协议不多，但是其灵活性较高，因此在这里重点推荐。方案为shadowsocks(后端)+cow(前端)，网络拓扑示意图如下：  
 
 ```
 +-------------------------------------+
@@ -33,11 +33,43 @@
 |                 为了解决DNS污染可增加dnscrypt-proxy        |
 +----------------------------------------------------------+
 ```
-Server A需要在大陆以外，最近Digitalocean免费送学生110刀，抓紧喽～  不了解的请移步[digitalocean VPS 把玩 | Less is More](http://blog.billryan.me/posts/2014/10/digitalocean-test.html)。不能用上免费的DO可移步搬瓦工。也很便宜，10刀一年的用作科学上网绰绰有余！V2EX上有人发过链接——[搬瓦工 - V2EX](http://www.v2ex.com/t/97626)   
+Server A需要在大陆以外，最近Digitalocean免费送学生110刀，抓紧喽～  不了解的请移步[digitalocean VPS 把玩](http://blog.billryan.me/posts/2014/10/digitalocean-test.html)。不能用上免费的DO可移步搬瓦工。也很便宜，10刀一年的用作科学上网绰绰有余！V2EX上有人发过链接——[搬瓦工 - V2EX](http://www.v2ex.com/t/97626)   
 
-Server B推荐使用实验室内部的服务器，关于实验室内部服务器的搭建方案可参考[高校实验室环境下的服务器部署小议 | Less is More](http://blog.billryan.me/posts/2014/09/server-for-lab.html)。 
+shadowsocks有很多种实现方式，其中最节省资源的非shadowsocks-libev莫属，其实shadowsocks-go也不错。
 
-shadowsocks有很多种实现方式，其中最节省资源的非shadowsocks-libev莫属，其实shadowsocks-go也不错。接下来说下具体操作步骤：  
+对于Server A的shadowsocks配置文件，示例如下：
+
+1. 编辑shadowsocks-libev服务器端配置文件 - `sudo vim /etc/shadowsocks/config.json`，  
+```
+{
+    "server":"your_server_ip",
+    "server_port":9000,
+    "local_port":1080,
+    "password":"fuckgfw!",
+    "timeout":60,
+    "method":"aes-256-cfb"
+}
+```
+其中`your_server_ip`为你的服务器IP，`server_port`为服务器对外连接的端口，即为下文提到的Server B所用。加密方式`method`推荐使用`aes-256-cfb`.
+
+Server B推荐使用实验室内部的服务器，关于实验室内部服务器的搭建方案可参考[高校实验室环境下的服务器部署小议](http://blog.billryan.me/posts/2014/09/server-for-lab.html)。 
+
+假设你现在已有一台可以工作的Linux服务器，安装好`shadowsocks-libev`后启动客户端即可。更改配置文件内容`sudo vim /etc/shadowsocks/ss0.json`，文件内容如下：
+
+```
+{
+        "server":"your_server_ip",
+        "server_port":9000,
+        "local_address":"127.0.0.1",
+        "local_port":8001,
+        "password":"fuckgfw!",
+        "timeout":60,
+        "method":"aes-256-cfb"
+}
+```
+`server`处填写国外VPS的IP或者相应的域名；`server_port`填写国外VPS提供的端口；`local_address`为监听地址，由于我采用了cow作为中转，所以这里仅监听本地环回地址，`local_port`填写对外服务端口，即浏览器或者软件中代理选项中的socks代理端口。密码和加密方式对应就好了。
+
+即使shadowsocks各网站上有详细的教程，新手首次使用时仍有可能遇到各种问题，遇到问题时首先想想shadowsocks的基本工作原理，由于是网络应用，基本的网络知识当然也必不可少。
 
 1. 首先确认shadowsocks代理能正常使用，注意测试时为socks5代理，不要和后面的http/https代理混淆了。  
 2. 在cow处填入shadowsocks客户端提供的端口。具体配置文件可参考cow的主页。
