@@ -1,0 +1,27 @@
+# 代理方案
+
+## HTTP/HTTPS
+
+### IE
+
+1. 通过单击「开始」按钮 「开始」按钮的图片 打开 Internet Explorer。 在搜索框中，键入 Internet Explorer，然后在结果列表中，单击 Internet Explorer。
+2. 单击“工具”按钮，然后单击“Internet 选项”。
+3. 单击“连接”选项卡，然后单击“LAN 设置”。
+4. 选中“为 LAN 使用代理服务器”复选框。
+5. 在“地址”框中，键入代理服务器的地址。
+6. 在“端口”框中，键入端口号。
+
+如果网络对不同的服务（如 HTTP、HTTPS 或 FTP）需要单独的代理地址，请单击“高级”按钮，然后键入要使用的单独代理服务器地址。
+
+完成更改后，单击“确定”，直到返回 Internet Explorer。
+
+以上为HTTP代理直连方案，也就是说本地所有HTTP/HTTPS流量先被转发至代理服务器，由代理服务器获取内容后返回。
+
+如果几乎只使用IE浏览器，建议使用PAC模式，在第5步中使用「自动配置」-「使用自动配置脚本」，地址通常填写为`http://example.com:port/pac`，可参考 [How do I enable web site whitelisting in Microsoft Internet Explorer? | Berkeley Security](https://security.berkeley.edu/content/how-do-i-enable-web-site-whitelisting-microsoft-internet-explorer) 和 [总算是搞明白了IE的PAC代理设置方式](http://blog.csdn.net/xiaoniu29/article/details/6637388)
+
+## 参考链接
+
+1. HTTP Direct - [更改 Internet Explorer 中的代理服务器设置 - Windows 帮助](http://windows.microsoft.com/zh-cn/windows/change-internet-explorer-proxy-server-settings#1TC=windows-7)
+2. PAC - [代理自动配置 - 维基百科，自由的百科全书](http://zh.wikipedia.org/wiki/%E4%BB%A3%E7%90%86%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE)
+3. [How do I enable web site whitelisting in Microsoft Internet Explorer? | Berkeley Security](https://security.berkeley.edu/content/how-do-i-enable-web-site-whitelisting-microsoft-internet-explorer)
+
