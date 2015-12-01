@@ -10,7 +10,7 @@
 4. 一处部署，批量应用。  
 5. 最好能有学习能力，能自动学习某网站是不是被墙。
 
-满足以上要求的有如下两种方案——代理+VPN 配合路由表  
+满足以上要求的有如下两种方案——代理/VPN 配合路由表  
 
 ## 代理方案  
 
@@ -33,23 +33,26 @@
 |                 为了解决DNS污染可增加dnscrypt-proxy        |
 +----------------------------------------------------------+
 ```
-Server A需要在大陆以外，最近Digitalocean免费送学生110刀，抓紧喽～  不了解的请移步[digitalocean VPS 把玩](http://blog.billryan.me/posts/2014/10/digitalocean-test.html)。不能用上免费的DO可移步搬瓦工。也很便宜，10刀一年的用作科学上网绰绰有余！V2EX上有人发过链接——[搬瓦工 - V2EX](http://www.v2ex.com/t/97626)   
 
-shadowsocks有很多种实现方式，其中最节省资源的非shadowsocks-libev莫属，其实shadowsocks-go也不错。
+Server A需要在大陆以外，最近Digitalocean免费送学生110刀，抓紧喽～  不了解的请移步[digitalocean VPS 把玩](http://blog.billryan.me/posts/2014/10/digitalocean-test.html)。不能用上免费的DO可移步搬瓦工，也很便宜。
+
+shadowsocks有很多种实现方式，其中最节省资源且仍在开发维护的非shadowsocks-libev莫属。
 
 对于Server A的shadowsocks配置文件，示例如下：
 
 1. 编辑shadowsocks-libev服务器端配置文件 - `sudo vim /etc/shadowsocks/config.json`，  
+
 ```
 {
     "server":"your_server_ip",
     "server_port":9000,
     "local_port":1080,
-    "password":"fuckgfw!",
+    "password":"fuckxxx",
     "timeout":60,
     "method":"aes-256-cfb"
 }
 ```
+
 其中`your_server_ip`为你的服务器IP，`server_port`为服务器对外连接的端口，即为下文提到的Server B所用。加密方式`method`推荐使用`aes-256-cfb`.
 
 Server B推荐使用实验室内部的服务器，关于实验室内部服务器的搭建方案可参考[高校实验室环境下的服务器部署小议](http://blog.billryan.me/posts/2014/09/server-for-lab.html)。 
@@ -62,11 +65,12 @@ Server B推荐使用实验室内部的服务器，关于实验室内部服务器
         "server_port":9000,
         "local_address":"127.0.0.1",
         "local_port":8001,
-        "password":"fuckgfw!",
+        "password":"fuckxxx",
         "timeout":60,
         "method":"aes-256-cfb"
 }
 ```
+
 `server`处填写国外VPS的IP或者相应的域名；`server_port`填写国外VPS提供的端口；`local_address`为监听地址，由于我采用了cow作为中转，所以这里仅监听本地环回地址，`local_port`填写对外服务端口，即浏览器或者软件中代理选项中的socks代理端口。密码和加密方式对应就好了。
 
 即使shadowsocks各网站上有详细的教程，新手首次使用时仍有可能遇到各种问题，遇到问题时首先想想shadowsocks的基本工作原理，由于是网络应用，基本的网络知识当然也必不可少。
@@ -75,15 +79,12 @@ Server B推荐使用实验室内部的服务器，关于实验室内部服务器
 2. 在cow处填入shadowsocks客户端提供的端口。具体配置文件可参考cow的主页。
 3. 推荐使用Chrome+switchsharp或者Firefox+Autoproxy或者其他代理插件，方便测试和切换。如果用IE内核的浏览器则需在连接处设置代理，切换起来不是特别方便而已，凑合也是可以用的。
 
-
 在实验室内部服务器上可使用Linux搭建，发行版推荐Archlinux。搭建完毕后使用非常方便，只需告诉其他人IP/端口+用户名/密码，使用上述步骤中的3即可在浏览器内使用。可在cow处设置IP白名单，这样就不用用户名和密码认证了。我能说我用寝室的树莓派服务了不少人么 :)  
 
 如果不考虑批量应用(比如在实验室一台电脑上部署，其他人填IP等即可使用)，cow也是有Win/MAC/Linux下的客户端的。Server B不一定要很高配置的服务器，其实自己的台式机性能就足够了。我寝室那台树莓派主频也就700 Mhz，CPU还是ARM的单核，内存512MB，也就是说比大家的手机性能还要差... 
 
-## VPN-Gohop  
+### 一点点优化
 
-## VPN+路由表定制
-
-## 其他  
+**使用 haproxy 作为 ss 的高可用和负载均衡，减轻前端的负担。**
 
 其实自从2014年6月份Google全套服务被墙后，受影响的远远不止他们家的服务，国外有很多网站使用了Google提供的一些javascript库及字体服务，所以有时在浏览国外网站时要等非常久才能加载完全，这个时候往往不是由于网速慢，而是由于被和谐的缘故(知道真相后眼泪掉下来...) 如果没有梯子工具，此时可以点击浏览器的停止加载选项即可看到网页内容。但显然自备一套科学上网工具或者肉翻才是长久之计。
