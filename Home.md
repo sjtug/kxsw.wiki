@@ -1,48 +1,57 @@
-Get Through the Firewall in Scientific Method
-====
+# Get Through the Firewall in Scientific Method
+
 English is more safely for such kind of information, so Chinese written before is deprecated. Any supplements would be welcome. :)  
 
-如果只是简单的使用可参考[科学上网的最佳实践](https://github.com/sjtug/kxsw/wiki/Best-Practice)  
-
-## Free of Firewall  
-
-### DNS resolution(incomplete)  
-* [clowwindy/ChinaDNS](https://github.com/clowwindy/ChinaDNS)  
-* [DNSCrypt | OpenDNS](http://www.opendns.com/about/innovations/dnscrypt/)
-
-### Google   
-**Notice: Access Google by modifying hosts is time consuming and inefficient in nowadays.**  
-Access Google via **IPV6(hosts)** with **https** do not work now for middle attacks.
-
-2. [通天塔](http://tmd123.com/)  
-3. [Access Google by IP directly](https://github.com/justjavac/Google-IPs) For Mainland Chinese, the IP of Hong Kong, Japan, Singapore, Taiwan would be better.  
-4. [greatfire/wiki](https://github.com/greatfire/wiki) Some other inverse proxy for Google  
-
-## Get through the Wall in Scientific Method  
 With so many methods to cross the wall, here we only discuss some efficient and novel methods.  
 **oagentG** is widely used in Mainland China, but it is severely interfered by wall since June 2014. At the same time, lots of VPNs are interfered and cannot work properly.  
 
-### VPN  
+如果只是简单使用可参考[科学上网的最佳实践](https://github.com/sjtug/kxsw/wiki/Best-Practice)  
+
+## Proxy
+
+shadowsocks(socks5) is recommended. You should buy your own VPS to serve shadowsocks for privacy.
+
+### Shadowsocks(socks5)
+
+- [Shadowsocks](http://shadowsocks.org/en/index.html) is an efficient way to cross the wall.  
+- [shadowsocks-libev](https://github.com/madeye/shadowsocks-libev) takes few CPU and Memory, which is the most suitable for low-end system such as Raspberry PI.
+
+### goproxy(socks5 + HTTP)
+
+- [shell909090/goproxy](https://github.com/shell909090/goproxy) - Yet another proxy.
+
+### COW(socks5 + HTTP)
+
+[cow](https://github.com/cyfdecyf/cow), an Swiss Army Knife for simplifying your deployment with proxy. You can use many parent proxies for load balance, which would mitigate the interference by wall. Recommended for university since we should access some scholar database.
+
+## VPN - (not recommended for newbie)
+
 VPN combined with customized route tables such as [chnroutes - Scripts to generate special routes for china ips](https://code.google.com/p/chnroutes/) would be better.
 
-### VPS  
-#### Shadowsocks  
-* [Shadowsocks](http://shadowsocks.org/en/index.html) is an efficient way to cross the wall.  
-* [shadowsocks-libev](https://github.com/madeye/shadowsocks-libev) takes few CPU and Memory, which is the most suitable for low-end system such as Raspberry PI.  
-* [shadowsocks-go](https://github.com/shadowsocks/shadowsocks-go) is the go port of shadowsocks with multiple users with different passwords, which is convenient for deployment of large scale.
+- [ShadowVPN 使用说明 · clowwindy/ShadowVPN Wiki](https://github.com/clowwindy/ShadowVPN/wiki/ShadowVPN-%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
+- [gohop](https://github.com/bigeagle/gohop), an VPN implementation against censorship and intelligent package inspection.
 
-### Gohop  
-[gohop](https://github.com/bigeagle/gohop), an VPN implementation against censorship and intelligent package inspection.  
+## DNS
 
-### COW  
-[cow](https://github.com/cyfdecyf/cow), an Swiss Army Knife for simplifying your deployment with proxy. You can use many parent proxies for load balance, which would mitigate the interference by wall.
+* [clowwindy/ChinaDNS](https://github.com/clowwindy/ChinaDNS) - Recommended!
+* [DNSCrypt | OpenDNS](http://www.opendns.com/about/innovations/dnscrypt/) - not friendly for CDN
 
-### toolchain - Cache + Load Balance + pure DNS
+### Google   
 
-* [**RECOMMENDED**]shadowsocks-libev(server and client) + cow(client) + DNSCrypt-proxy(pure DNS)  
-* [squid3+polipo use sock5](https://xijie.wordpress.com/2011/05/28/)  
-* [Polipo - Wikipedia](http://en.wikipedia.org/wiki/Polipo)  
-* [Polipo — a caching web proxy](http://www.pps.univ-paris-diderot.fr/~jch/software/polipo/)  
-* [jech/polipo](https://github.com/jech/polipo)  
-* [HAProxy - Wikipedia](http://en.wikipedia.org/wiki/HAProxy)  
-* [HAProxy - The Reliable, High Performance TCP/HTTP Load Balancer](http://www.haproxy.org/)  
+**Notice: Access Google by modifying hosts is time consuming and inefficient in nowadays.**  
+Access Google via **IPV6(hosts)** with **https** do not work now for middle attacks.
+
+## toolchain - Cache + Load Balance + HTTP + pure DNS
+
+```
+shadowsocks server(server outside China) <==> haproxy <==> shadowsocks client(server outside China) <==> cow
+```
+
+- [**RECOMMENDED**]shadowsocks-libev(server and client) + cow(client) + chinadns(pure DNS)
+- [cow](https://github.com/cyfdecyf/cow)
+- [squid3+polipo use sock5](https://xijie.wordpress.com/2011/05/28/)  
+- [Polipo - Wikipedia](http://en.wikipedia.org/wiki/Polipo)  
+- [Polipo — a caching web proxy](http://www.pps.univ-paris-diderot.fr/~jch/software/polipo/)  
+- [jech/polipo](https://github.com/jech/polipo)  
+- [HAProxy - Wikipedia](http://en.wikipedia.org/wiki/HAProxy)  
+- [HAProxy - The Reliable, High Performance TCP/HTTP Load Balancer](http://www.haproxy.org/)  
