@@ -1,11 +1,11 @@
 # Get Through the Firewall in Scientific Method
 
-English is more safely for such kind of information, so Chinese written before is deprecated. Any supplements would be welcome. :)  
+English is more proper for such kind of information, so Chinese written before is deprecated. Any supplements would be welcome. :)
 
 With so many methods to cross the wall, here we only discuss some efficient and novel methods.  
-**oagentG** is widely used in Mainland China, but it is severely interfered by wall since June 2014. At the same time, lots of VPNs are interfered and cannot work properly.  
+**oagentG** was widely used in Mainland China, but it has been severely interfered by wall since June 2014. At the same time, lots of VPNs are interfered and cannot work properly.
 
-如果只是简单使用可参考[科学上网的最佳实践](https://github.com/sjtug/kxsw/wiki/Best-Practice)  
+You can refer [科学上网的最佳实践](https://github.com/sjtug/kxsw/wiki/Best-Practice) for best practice.
 
 ## Proxy
 
@@ -14,7 +14,7 @@ shadowsocks(socks5) is recommended. You should buy your own VPS to serve shadows
 ### Shadowsocks(socks5)
 
 - [Shadowsocks](http://shadowsocks.org/en/index.html) is an efficient way to cross the wall.  
-- [shadowsocks-libev](https://github.com/madeye/shadowsocks-libev) takes few CPU and Memory, which is the most suitable for low-end system such as Raspberry PI.
+- [shadowsocks-libev](https://github.com/madeye/shadowsocks-libev) takes few CPU and memory, which is the most suitable for low-end system such as Raspberry PI.
 
 ### goproxy(socks5 + HTTP)
 
