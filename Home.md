@@ -58,3 +58,4 @@ shadowsocks server(server outside China) <==> haproxy <==> shadowsocks client(se
 - [jech/polipo](https://github.com/jech/polipo)  
 - [HAProxy - Wikipedia](http://en.wikipedia.org/wiki/HAProxy)  
 - [HAProxy - The Reliable, High Performance TCP/HTTP Load Balancer](http://www.haproxy.org/)  
+- MAC OS X - [GoAgentX-v2.3.7.dmg.zip](https://github.com/sjtug/kxsw/files/102731/GoAgentX-v2.3.7.dmg.zip)
