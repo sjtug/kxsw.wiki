@@ -24,6 +24,9 @@ shadowsocks(socks5) is recommended. You should buy your own VPS to serve shadows
 
 [cow](https://github.com/cyfdecyf/cow), an Swiss Army Knife for simplifying your deployment with proxy. You can use many parent proxies for load balance, which would mitigate the interference by wall. Recommended for university since we should access some scholar database.
 
+- Windows 32 bit - [cow-win32-0.9.6.zip](https://github.com/sjtug/kxsw/files/102710/cow-win32-0.9.6.zip)
+- Windows 64 bit - [cow-win64-0.9.6.zip](https://github.com/sjtug/kxsw/files/102712/cow-win64-0.9.6.zip)
+
 ## VPN - (not recommended for newbie)
 
 VPN combined with customized route tables such as [chnroutes - Scripts to generate special routes for china ips](https://code.google.com/p/chnroutes/) would be better.
