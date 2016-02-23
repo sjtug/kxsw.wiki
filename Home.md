@@ -15,6 +15,7 @@ shadowsocks(socks5) is recommended. You should buy your own VPS to serve shadows
 
 - [Shadowsocks](http://shadowsocks.org/en/index.html) is an efficient way to cross the wall.  
 - [shadowsocks-libev](https://github.com/madeye/shadowsocks-libev) takes few CPU and memory, which is the most suitable for low-end system such as Raspberry PI.
+- [shadowsocks-go](https://github.com/shadowsocks/shadowsocks-go) is a go port of shadowsocks, whose protocol is compatible with the original shadowsocks.
 
 ### goproxy(socks5 + HTTP)
 
