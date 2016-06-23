@@ -45,7 +45,7 @@ MAC OS X下使用OS X网络连接处的代理设置即可，不必在浏览器�
 
 ### Linux
 
-如果大多数使用Terminal工作，可导入`http_proxy`和`https_proxy`变量，方法如前所述。
+如果大多数使用Terminal工作，可导入`http_proxy`和`https_proxy`变量（也可设置`all_proxy`），方法如前所述。
 
 ## 参考链接
 
