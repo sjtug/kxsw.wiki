@@ -17,6 +17,11 @@ shadowsocks(socks5) is recommended. You should buy your own VPS to serve shadows
 - [shadowsocks-libev](https://github.com/madeye/shadowsocks-libev) takes few CPU and memory, which is the most suitable for low-end system such as Raspberry PI.
 - [shadowsocks-go](https://github.com/shadowsocks/shadowsocks-go) is a go port of shadowsocks, whose protocol is compatible with the original shadowsocks.
 
+### v2ray(socks5 + HTTP)
+An universal proxy solution supporting multiple protocols including shadowsocks, VMess(Recommended), socks5 and HTTP.
+
+ - [Official Website](https://www.v2ray.com/zh_cn/)
+
 ### goproxy(socks5 + HTTP)
 
 - [shell909090/goproxy](https://github.com/shell909090/goproxy) - Yet another proxy.
